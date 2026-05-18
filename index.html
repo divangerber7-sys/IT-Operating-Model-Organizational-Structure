@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACG · IT Operating Model & Organisational Structure</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Sora:wght@300;400;500;600;700;800&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN: Sophisticated Slate — HR/Strategy Deck Quality
+   Warm dark slate with a distinctive split layout.
+   Sora bold display, Plus Jakarta Sans body.
+   Accent: Electric indigo #6366F1 / teal #14B8A6.
+   This feels like an org-design consultancy deliverable.
+═══════════════════════════════════════════════════════ */
+:root {
+  --bg:      #0A0C12;
+  --bg2:     #0E1018;
+  --bg3:     #121620;
+  --surface: #161B28;
+  --card:    #1A2030;
+  --card2:   #1F2738;
+  --lift:    #242E42;
+
+  --indigo:  #6366F1;
+  --indigo2: #818CF8;
+  --ind-l:   rgba(99,102,241,0.14);
+  --ind-ll:  rgba(99,102,241,0.06);
+  --ind-b:   rgba(99,102,241,0.22);
+
+  --teal:    #14B8A6;
+  --teal2:   #2DD4BF;
+  --teal-l:  rgba(20,184,166,0.12);
+  --teal-b:  rgba(20,184,166,0.22);
+
+  --violet:  #A855F7;
+  --violet-l:rgba(168,85,247,0.12);
+
+  --amber:   #F59E0B;
+  --amber2:  #FBB947;
+  --amber-l: rgba(245,158,11,0.12);
+
+  --rose:    #F43F5E;
+  --rose2:   #FB7185;
+  --rose-l:  rgba(244,63,94,0.12);
+
+  --emerald: #10B981;
+  --em2:     #34D399;
+  --em-l:    rgba(16,185,129,0.12);
+
+  --text:    #E2E8F2;
+  --text2:   #7888A8;
+  --text3:   #3A4A62;
+  --text4:   #252F40;
+
+  --border:  rgba(226,232,242,0.07);
+  --border2: rgba(226,232,242,0.04);
+
+  --head:    'Sora', sans-serif;
+  --body:    'Plus Jakarta Sans', sans-serif;
+  --mono:    'Fira Code', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── BACKGROUND FX ───────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 1000px 500px at 80% 0%, rgba(99,102,241,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 700px 400px at 10% 100%, rgba(20,184,166,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: radial-gradient(circle, rgba(99,102,241,0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+.shell { position: relative; z-index: 1; }
+.wrap  { max-width: 1600px; margin: 0 auto; padding: 0 2rem 5rem; }
+
+/* ── HEADER ──────────────────────────────────────── */
+.hdr {
+  padding: 0 2rem;
+  background: rgba(10,12,18,0.94);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 200;
+}
+.hdr-inner {
+  max-width: 1600px; margin: 0 auto;
+  display: flex; align-items: center; gap: 1.8rem;
+  height: 64px;
+}
+.brand { display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
+.brand-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--indigo), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--head); font-weight: 800; font-size: 0.78rem;
+  color: white; letter-spacing: 0.04em;
+}
+.brand-name { font-family: var(--head); font-weight: 800; font-size: 0.9rem; color: var(--text); }
+.brand-sub  { font-family: var(--mono); font-size: 0.54rem; color: var(--text3); letter-spacing: 0.07em; margin-top: 2px; }
+
+.hdr-title-block { flex: 1; }
+.hdr-doc-title { font-family: var(--head); font-weight: 700; font-size: 0.92rem; color: var(--text); }
+.hdr-doc-sub   { font-family: var(--mono); font-size: 0.54rem; color: var(--text3); letter-spacing: 0.07em; margin-top: 2px; }
+
+.hdr-right { display: flex; align-items: center; gap: 0.8rem; flex-shrink: 0; }
+.hdr-chip {
+  font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.07em;
+  padding: 0.25rem 0.7rem; background: var(--ind-ll); border: 1px solid var(--ind-b);
+  color: var(--indigo2); border-radius: 20px;
+}
+
+/* ── NAV ─────────────────────────────────────────── */
+.nav-bar {
+  background: rgba(10,12,18,0.8); border-bottom: 1px solid var(--border);
+  overflow-x: auto; scrollbar-width: none; padding: 0 2rem;
+}
+.nav-bar::-webkit-scrollbar { display: none; }
+.nav-inner { max-width: 1600px; margin: 0 auto; display: flex; }
+.nb {
+  font-family: var(--head); font-weight: 600; font-size: 0.66rem; letter-spacing: 0.07em;
+  text-transform: uppercase; padding: 0.85rem 1.2rem;
+  border: none; background: transparent; color: var(--text3);
+  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: all 0.2s; white-space: nowrap; display: flex; align-items: center; gap: 0.35rem;
+}
+.nb:hover { color: var(--text2); }
+.nb.active { color: var(--indigo2); border-bottom-color: var(--indigo); }
+
+/* ── TABS ────────────────────────────────────────── */
+.tab { display: none; padding-top: 2.4rem; }
+.tab.active { display: block; animation: fi 0.28s ease; }
+@keyframes fi { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── PAGE HEADINGS ───────────────────────────────── */
+.pg-eye  { font-family: var(--mono); font-size: 0.58rem; color: var(--indigo2); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.7rem; }
+.pg-eye::after { content: ''; flex: 1; max-width: 80px; height: 1px; background: var(--ind-l); }
+.pg-title{ font-family: var(--head); font-weight: 800; font-size: clamp(2rem,4.5vw,4rem); color: var(--text); line-height: 1; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+.pg-title em { color: var(--indigo2); font-style: normal; }
+.pg-sub  { font-size: 0.78rem; color: var(--text2); font-weight: 300; max-width: 680px; line-height: 1.7; }
+.pg-hero { margin-bottom: 2.4rem; }
+
+/* ── GRIDS ───────────────────────────────────────── */
+.g { display: grid; gap: 1rem; }
+.g4 { grid-template-columns: repeat(4,1fr); }
+.g3 { grid-template-columns: repeat(3,1fr); }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g21{ grid-template-columns: 2fr 1fr; }
+.g12{ grid-template-columns: 1fr 2fr; }
+
+/* ── STAT CARD ───────────────────────────────────── */
+.sc {
+  background: var(--card); border: 1px solid var(--border);
+  padding: 1.3rem; border-radius: 10px; position: relative; overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.sc:hover { border-color: var(--ind-b); transform: translateY(-1px); }
+.sc::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--ac, var(--indigo)); border-radius: 10px 0 0 10px; }
+.sc-l  { font-family: var(--mono); font-size: 0.54rem; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.sc-v  { font-family: var(--head); font-size: 2.6rem; font-weight: 800; line-height: 1; margin-bottom: 0.2rem; }
+.sc-m  { font-family: var(--mono); font-size: 0.6rem; color: var(--text2); }
+.sc-d  { display: inline-flex; align-items: center; font-family: var(--mono); font-size: 0.56rem; font-weight: 600; padding: 0.12rem 0.45rem; border-radius: 20px; margin-top: 0.5rem; }
+.d-g { background: var(--em-l); color: var(--em2); }
+.d-a { background: var(--amber-l); color: var(--amber2); }
+
+/* ── PANEL ───────────────────────────────────────── */
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.ph { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.2rem; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.01); }
+.ph-t { font-family: var(--head); font-weight: 700; font-size: 0.82rem; color: var(--text); }
+.ph-b { font-family: var(--mono); font-size: 0.54rem; color: var(--text3); letter-spacing: 0.07em; padding: 0.13rem 0.45rem; border: 1px solid var(--border); border-radius: 20px; background: rgba(255,255,255,0.02); }
+.pb { padding: 1.1rem 1.2rem; }
+
+/* ── TABLES ──────────────────────────────────────── */
+.dt { width: 100%; border-collapse: collapse; }
+.dt th { font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text3); padding: 0.6rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.01); }
+.dt td { padding: 0.72rem 0.9rem; font-size: 0.72rem; color: var(--text2); border-bottom: 1px solid var(--border2); vertical-align: middle; }
+.dt tr:last-child td { border-bottom: none; }
+.dt tr:hover td { background: rgba(99,102,241,0.04); }
+.td-p { color: var(--text); font-weight: 600; }
+.td-m { font-family: var(--mono); font-size: 0.64rem; }
+
+/* ── TAGS ────────────────────────────────────────── */
+.tag { display: inline-flex; align-items: center; font-family: var(--mono); font-size: 0.52rem; font-weight: 600; letter-spacing: 0.05em; padding: 0.16rem 0.52rem; border: 1px solid; border-radius: 20px; }
+.t-i { background: var(--ind-l);    color: var(--indigo2); border-color: var(--ind-b); }
+.t-t { background: var(--teal-l);   color: var(--teal2);   border-color: var(--teal-b); }
+.t-g { background: var(--em-l);     color: var(--em2);     border-color: rgba(16,185,129,0.25); }
+.t-a { background: var(--amber-l);  color: var(--amber2);  border-color: rgba(245,158,11,0.25); }
+.t-r { background: var(--rose-l);   color: var(--rose2);   border-color: rgba(244,63,94,0.25); }
+.t-v { background: var(--violet-l); color: #C084FC;        border-color: rgba(168,85,247,0.25); }
+
+/* ── MINI METRIC ─────────────────────────────────── */
+.mm { display: flex; justify-content: space-between; align-items: center; padding: 0.58rem 0; border-bottom: 1px solid var(--border2); }
+.mm:last-child { border-bottom: none; }
+.mm-l { font-size: 0.72rem; color: var(--text2); }
+.mm-v { font-family: var(--mono); font-size: 0.7rem; color: var(--text); font-weight: 600; }
+
+/* ── DIVIDER ─────────────────────────────────────── */
+.dv { height: 1px; background: var(--border); margin: 1.1rem 0; }
+.sp { margin-bottom: 1.1rem; }
+.sp2{ margin-bottom: 2rem; }
+
+/* ── CALLOUT ─────────────────────────────────────── */
+.co { border-left: 2px solid; padding: 0.85rem 1rem; background: rgba(255,255,255,0.01); border-radius: 0 8px 8px 0; margin-bottom: 0.9rem; }
+.co:last-child { margin-bottom: 0; }
+.co-h { font-family: var(--mono); font-size: 0.57rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.25rem; }
+.co-b { font-size: 0.7rem; color: var(--text2); line-height: 1.65; }
+.ci { border-color: var(--indigo); }  .ci .co-h { color: var(--indigo2); }
+.ct { border-color: var(--teal); }    .ct .co-h { color: var(--teal2); }
+.cg { border-color: var(--emerald); }.cg .co-h { color: var(--em2); }
+.ca { border-color: var(--amber); }   .ca .co-h { color: var(--amber2); }
+
+/* ═══════════════════════════════════════════════════
+   ORG CHART SYSTEM
+═══════════════════════════════════════════════════ */
+
+/* Top-level CIO node */
+.org-root {
+  display: flex; flex-direction: column; align-items: center;
+  margin-bottom: 0;
+}
+
+/* Connector lines */
+.org-vline {
+  width: 2px; background: var(--ind-l); flex-shrink: 0;
+}
+.org-hline {
+  height: 2px; background: var(--ind-l); flex: 1;
+}
+
+/* Node card */
+.org-node {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1rem 1.1rem;
+  position: relative; overflow: hidden; text-align: center;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  cursor: default; min-width: 140px;
+}
+.org-node:hover {
+  border-color: var(--ind-b);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(99,102,241,0.12);
+}
+.org-node::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--node-color, var(--indigo));
+}
+.on-title  { font-family: var(--head); font-weight: 700; font-size: 0.76rem; color: var(--text); margin-bottom: 0.2rem; }
+.on-role   { font-family: var(--mono); font-size: 0.56rem; color: var(--text3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.on-tags   { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; }
+.on-tag    { font-family: var(--mono); font-size: 0.5rem; color: var(--text3); padding: 0.1rem 0.4rem; border: 1px solid var(--border2); border-radius: 10px; background: rgba(255,255,255,0.02); }
+.on-team   { font-family: var(--mono); font-size: 0.56rem; color: var(--text2); margin-top: 0.3rem; }
+
+/* The org chart layout - using pure CSS flex */
+.org-chart { width: 100%; overflow-x: auto; padding-bottom: 1rem; }
+.org-chart-inner { min-width: 900px; }
+
+/* Level containers */
+.org-level { display: flex; justify-content: center; align-items: flex-start; gap: 0; }
+.org-branch { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; }
+.org-connector { display: flex; align-items: flex-start; width: 100%; }
+.org-conn-vert { display: flex; flex-direction: column; align-items: center; }
+.org-conn-line-down { width: 2px; background: var(--ind-l); }
+.org-conn-line-h { display: flex; width: 100%; }
+.org-conn-branch-row { display: flex; width: 100%; position: relative; }
+
+/* Special node types */
+.org-node.tier1 { --node-color: var(--indigo); border-color: var(--ind-b); }
+.org-node.tier2 { --node-color: var(--teal); }
+.org-node.tier3 { --node-color: var(--emerald); }
+.org-node.tier4 { --node-color: var(--amber); }
+.org-node.cio   { --node-color: var(--indigo); background: var(--lift); border-color: rgba(99,102,241,0.35); min-width: 180px; }
+
+/* ── PERSON CARD ─────────────────────────────────── */
+.person-card {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.2rem;
+  transition: border-color 0.2s, transform 0.2s;
+  position: relative; overflow: hidden;
+}
+.person-card:hover { border-color: var(--ind-b); transform: translateY(-2px); }
+.person-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--pc-color, var(--indigo)), transparent);
+}
+.pc-avatar {
+  width: 44px; height: 44px; border-radius: 10px; display: flex;
+  align-items: center; justify-content: center;
+  font-family: var(--head); font-weight: 800; font-size: 1rem;
+  color: white; margin-bottom: 0.8rem; flex-shrink: 0;
+}
+.pc-name   { font-family: var(--head); font-weight: 700; font-size: 0.82rem; color: var(--text); margin-bottom: 0.15rem; }
+.pc-role   { font-family: var(--mono); font-size: 0.56rem; color: var(--indigo2); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.pc-domain { font-size: 0.68rem; color: var(--text2); font-weight: 300; margin-bottom: 0.7rem; line-height: 1.55; }
+.pc-chips  { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.pc-chip   { font-family: var(--mono); font-size: 0.52rem; color: var(--text3); padding: 0.15rem 0.45rem; border: 1px solid var(--border); border-radius: 20px; background: rgba(255,255,255,0.02); }
+
+/* ── RACI TABLE ──────────────────────────────────── */
+.raci-cell {
+  text-align: center; font-family: var(--head); font-weight: 800;
+  font-size: 0.78rem; padding: 0.55rem 0.4rem;
+  border: 1px solid var(--border2); min-width: 36px;
+}
+.rc-a { background: var(--ind-l); color: var(--indigo2); }
+.rc-r { background: var(--teal-l); color: var(--teal2); }
+.rc-c { background: var(--amber-l); color: var(--amber2); }
+.rc-i { background: rgba(255,255,255,0.03); color: var(--text3); }
+.rc-x { background: transparent; color: var(--text4); }
+
+/* ── OPERATING MODEL LAYER ───────────────────────── */
+.om-layer {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.7rem;
+  display: flex; align-items: center; gap: 1.2rem; overflow: hidden;
+  position: relative; transition: border-color 0.2s;
+}
+.om-layer:hover { border-color: var(--ind-b); }
+.om-layer::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--layer-c, var(--indigo));
+}
+.om-num {
+  font-family: var(--head); font-weight: 800; font-size: 1.6rem;
+  color: rgba(226,232,242,0.05); flex-shrink: 0; width: 36px;
+}
+.om-info { flex: 1; min-width: 0; }
+.om-title { font-family: var(--head); font-weight: 700; font-size: 0.8rem; color: var(--text); margin-bottom: 0.25rem; }
+.om-desc  { font-size: 0.68rem; color: var(--text2); line-height: 1.55; font-weight: 300; }
+.om-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+.om-chip  { font-family: var(--mono); font-size: 0.52rem; color: var(--text3); padding: 0.15rem 0.5rem; border: 1px solid var(--border); background: rgba(255,255,255,0.02); border-radius: 20px; }
+.om-right { flex-shrink: 0; text-align: right; }
+.om-kpi   { font-family: var(--mono); font-size: 0.6rem; color: var(--text3); line-height: 1.8; }
+
+/* ── RESPONSIBILITY ROW ──────────────────────────── */
+.resp-row {
+  display: flex; gap: 0.8rem; padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border2); align-items: flex-start;
+}
+.resp-row:last-child { border-bottom: none; }
+.resp-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.resp-content { flex: 1; }
+.resp-title  { font-size: 0.74rem; font-weight: 600; color: var(--text); margin-bottom: 0.1rem; }
+.resp-detail { font-size: 0.66rem; color: var(--text2); line-height: 1.55; font-weight: 300; }
+.resp-tag    { flex-shrink: 0; }
+
+/* ── GOVERNANCE CADENCE ──────────────────────────── */
+.cadence-item {
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 0.75rem 0; border-bottom: 1px solid var(--border2);
+}
+.cadence-item:last-child { border-bottom: none; }
+.cadence-freq {
+  font-family: var(--mono); font-size: 0.56rem; color: var(--indigo2);
+  letter-spacing: 0.07em; text-transform: uppercase;
+  background: var(--ind-ll); border: 1px solid var(--ind-b);
+  padding: 0.2rem 0.6rem; border-radius: 20px; flex-shrink: 0; min-width: 80px; text-align: center;
+}
+.cadence-name { font-size: 0.74rem; font-weight: 600; color: var(--text); flex: 1; }
+.cadence-sub  { font-size: 0.64rem; color: var(--text2); font-weight: 300; }
+.cadence-owner{ font-family: var(--mono); font-size: 0.58rem; color: var(--text3); flex-shrink: 0; }
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 1100px) {
+  .g4 { grid-template-columns: repeat(2,1fr); }
+  .g21,.g12 { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .g4,.g3,.g2 { grid-template-columns: 1fr; }
+  .wrap { padding: 0 1.2rem 3rem; }
+}
+
+/* ── FOOTER ──────────────────────────────────────── */
+.sfooter {
+  border-top: 1px solid var(--border); padding: 1rem 2rem;
+  background: rgba(10,12,18,0.9);
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 0.54rem; color: var(--text3); letter-spacing: 0.06em;
+}
+
+/* ── TIER BADGE ──────────────────────────────────── */
+.tier-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 6px; font-family: var(--head);
+  font-weight: 800; font-size: 0.72rem; flex-shrink: 0;
+}
+.tb-1 { background: var(--ind-l); color: var(--indigo2); border: 1px solid var(--ind-b); }
+.tb-2 { background: var(--teal-l); color: var(--teal2); border: 1px solid var(--teal-b); }
+.tb-3 { background: var(--em-l); color: var(--em2); border: 1px solid rgba(16,185,129,0.25); }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ── HEADER ───────────────────────────────────── -->
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="brand">
+      <div class="brand-icon">ACG</div>
+      <div>
+        <div class="brand-name">Aureon Consulting Group</div>
+        <div class="brand-sub">IT Infrastructure & Support Division</div>
+      </div>
+    </div>
+    <div style="width:1px;height:30px;background:var(--border);flex-shrink:0;"></div>
+    <div class="hdr-title-block">
+      <div class="hdr-doc-title">IT Operating Model & Organisational Structure</div>
+      <div class="hdr-doc-sub">Senior IT Infrastructure & Support Manager · Reporting to: Group CIO · FY2025</div>
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-chip">10 Direct Reports</div>
+      <div class="hdr-chip">3,200 Users Served</div>
+      <div class="hdr-chip">12 Offices</div>
+    </div>
+  </div>
+</header>
+
+<!-- ── NAV ──────────────────────────────────────── -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nb active" data-tab="org-chart">◈ Org Chart</button>
+    <button class="nb" data-tab="team-profiles">◎ Team Profiles</button>
+    <button class="nb" data-tab="operating-model">⬡ Operating Model</button>
+    <button class="nb" data-tab="responsibilities">◆ Responsibilities</button>
+    <button class="nb" data-tab="raci">◉ RACI Matrix</button>
+    <button class="nb" data-tab="governance">◐ Governance Cadence</button>
+    <button class="nb" data-tab="development">▲ Development & Culture</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ═══════════════════════════════════════════
+     TAB 1 — ORG CHART
+════════════════════════════════════════════ -->
+<div class="tab active" id="tab-org-chart">
+  <div class="pg-hero">
+    <div class="pg-eye">Organisational Structure · FY2025</div>
+    <h1 class="pg-title">IT Team <em>Structure</em></h1>
+    <p class="pg-sub">The Senior IT Infrastructure & Support Manager leads a team of 10 direct reports spanning infrastructure, security, service delivery, facilities, and vendor management. The structure reflects an integrated operations model where technical and non-technical disciplines are co-managed under a single accountable leader.</p>
+  </div>
+
+  <div class="g g4 sp">
+    <div class="sc" style="--ac:var(--indigo);">
+      <div class="sc-l">Direct Reports</div>
+      <div class="sc-v" style="color:var(--indigo2);">10</div>
+      <div class="sc-m">Reporting to Senior IT Manager</div>
+      <div class="sc-d d-g">Full team · No vacancies</div>
+    </div>
+    <div class="sc" style="--ac:var(--teal);">
+      <div class="sc-l">Indirect Oversight</div>
+      <div class="sc-v" style="color:var(--teal2);">8+</div>
+      <div class="sc-m">Vendors, MSPs, contractors</div>
+      <div class="sc-d d-g">All contracted</div>
+    </div>
+    <div class="sc" style="--ac:var(--emerald);">
+      <div class="sc-l">Users Supported</div>
+      <div class="sc-v" style="color:var(--em2);">3,200</div>
+      <div class="sc-m">Across 12 offices, hybrid</div>
+      <div class="sc-d d-g">24/7 service model</div>
+    </div>
+    <div class="sc" style="--ac:var(--amber);">
+      <div class="sc-l">IT Domains Managed</div>
+      <div class="sc-v" style="color:var(--amber2);">7</div>
+      <div class="sc-m">Infrastructure to Facilities</div>
+      <div class="sc-d d-g">ITIL v4 aligned</div>
+    </div>
+  </div>
+
+  <!-- ORG CHART — CSS-drawn -->
+  <div class="panel sp2">
+    <div class="ph"><span class="ph-t">Organisational Chart — FY2025</span><span class="ph-b">REPORTING STRUCTURE</span></div>
+    <div class="pb" style="padding:2rem;">
+
+      <!-- L0: Group CIO -->
+      <div style="display:flex;justify-content:center;margin-bottom:0;">
+        <div class="org-node cio" style="text-align:center;min-width:200px;padding:1.1rem 1.4rem;">
+          <div style="font-family:var(--mono);font-size:0.52rem;color:var(--indigo2);letter-spacing:0.1em;margin-bottom:0.3rem;">REPORTS TO</div>
+          <div class="on-title" style="font-size:0.88rem;">Group CIO</div>
+          <div class="on-role">Chief Information Officer</div>
+          <div style="font-family:var(--mono);font-size:0.52rem;color:var(--text3);">Executive Sponsor</div>
+        </div>
+      </div>
+
+      <!-- Connector CIO → IT Manager -->
+      <div style="display:flex;justify-content:center;"><div style="width:2px;height:28px;background:var(--ind-l);"></div></div>
+
+      <!-- L1: Senior IT Manager -->
+      <div style="display:flex;justify-content:center;margin-bottom:0;">
+        <div class="org-node tier1" style="text-align:center;min-width:220px;padding:1.1rem 1.4rem;background:var(--lift);border-color:var(--ind-b);">
+          <div style="font-family:var(--mono);font-size:0.52rem;color:var(--indigo2);letter-spacing:0.1em;margin-bottom:0.3rem;">PRIMARY ROLE</div>
+          <div class="on-title" style="font-size:0.9rem;">Senior IT Infrastructure</div>
+          <div class="on-title" style="font-size:0.9rem;">& Support Manager</div>
+          <div style="height:1px;background:var(--border);margin:0.5rem 0;"></div>
+          <div class="on-tags" style="justify-content:center;">
+            <span class="tag t-i">10 Direct Reports</span>
+            <span class="tag t-t">7 Domains</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connector IT Manager → Reports -->
+      <div style="display:flex;justify-content:center;"><div style="width:2px;height:24px;background:var(--ind-l);"></div></div>
+
+      <!-- Horizontal span line -->
+      <div style="display:flex;justify-content:center;">
+        <div style="width:88%;height:2px;background:var(--ind-l);position:relative;">
+          <!-- 10 ticks evenly spaced -->
+          <div style="position:absolute;left:5%;top:-4px;width:2px;height:10px;background:var(--ind-l);"></div>
+          <div style="position:absolute;left:15%;top:-4px;width:2px;height:10px;background:var(--ind-l);"></div>
+          <div style="position:absolute;left:25%;top:-4px;width:2px;height:10px;background:var(--ind-l);"></div>
+          <div style="position:absolute;left:35%;top:-4px;width:2px;height:10px;background:var(--ind-l);"></div>
+          <div style="position:absolute;left:45%;top:-4px;width:2px;height:10px;background:var(--ind-l);"></div>
+          <div style="position:absolute;left:55%;top:-4px;width:2px;height:10px;background:var(--ind-l);"></div>
+          <div style="position:absolute;left:65%;top:-4px;width:2px;height:10px;background:var(--ind-l);"></div>
+          <div style="position:absolute;left:75%;top:-4px;width:2px;height:10px;background:var(--ind-l);"></div>
+          <div style="position:absolute;left:85%;top:-4px;width:2px;height:10px;background:var(--ind-l);"></div>
+          <div style="position:absolute;left:95%;top:-4px;width:2px;height:10px;background:var(--ind-l);"></div>
+        </div>
+      </div>
+
+      <!-- L2: 10 Direct Reports -->
+      <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:0.4rem;margin-top:0;width:100%;">
+
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:2px;height:16px;background:var(--ind-l);"></div>
+          <div class="org-node tier2" style="--node-color:var(--teal);width:100%;padding:0.8rem 0.5rem;text-align:center;">
+            <div style="font-size:1.1rem;margin-bottom:0.4rem;">🏗</div>
+            <div class="on-title" style="font-size:0.66rem;">Infrastructure<br>Team Lead</div>
+            <div class="on-role" style="font-size:0.48rem;margin-top:0.3rem;">T3 Lead</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:2px;height:16px;background:var(--ind-l);"></div>
+          <div class="org-node tier2" style="--node-color:var(--teal);width:100%;padding:0.8rem 0.5rem;text-align:center;">
+            <div style="font-size:1.1rem;margin-bottom:0.4rem;">💻</div>
+            <div class="on-title" style="font-size:0.66rem;">Desktop<br>Support Lead</div>
+            <div class="on-role" style="font-size:0.48rem;margin-top:0.3rem;">T2 Lead</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:2px;height:16px;background:var(--ind-l);"></div>
+          <div class="org-node tier2" style="--node-color:var(--indigo);width:100%;padding:0.8rem 0.5rem;text-align:center;">
+            <div style="font-size:1.1rem;margin-bottom:0.4rem;">🎧</div>
+            <div class="on-title" style="font-size:0.66rem;">Service Desk<br>Supervisor</div>
+            <div class="on-role" style="font-size:0.48rem;margin-top:0.3rem;">T1 Lead</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:2px;height:16px;background:var(--ind-l);"></div>
+          <div class="org-node tier2" style="--node-color:var(--rose);width:100%;padding:0.8rem 0.5rem;text-align:center;">
+            <div style="font-size:1.1rem;margin-bottom:0.4rem;">🛡</div>
+            <div class="on-title" style="font-size:0.66rem;">Security<br>Administrator</div>
+            <div class="on-role" style="font-size:0.48rem;margin-top:0.3rem;">Sec Ops</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:2px;height:16px;background:var(--ind-l);"></div>
+          <div class="org-node tier2" style="--node-color:var(--emerald);width:100%;padding:0.8rem 0.5rem;text-align:center;">
+            <div style="font-size:1.1rem;margin-bottom:0.4rem;">⚙</div>
+            <div class="on-title" style="font-size:0.66rem;">Systems<br>Engineer</div>
+            <div class="on-role" style="font-size:0.48rem;margin-top:0.3rem;">Infra T3</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:2px;height:16px;background:var(--ind-l);"></div>
+          <div class="org-node tier2" style="--node-color:var(--teal);width:100%;padding:0.8rem 0.5rem;text-align:center;">
+            <div style="font-size:1.1rem;margin-bottom:0.4rem;">🌐</div>
+            <div class="on-title" style="font-size:0.66rem;">Network<br>Engineer</div>
+            <div class="on-role" style="font-size:0.48rem;margin-top:0.3rem;">Net Ops</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:2px;height:16px;background:var(--ind-l);"></div>
+          <div class="org-node tier2" style="--node-color:var(--amber);width:100%;padding:0.8rem 0.5rem;text-align:center;">
+            <div style="font-size:1.1rem;margin-bottom:0.4rem;">🏢</div>
+            <div class="on-title" style="font-size:0.66rem;">Facilities<br>Coordinator</div>
+            <div class="on-role" style="font-size:0.48rem;margin-top:0.3rem;">Facilities</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:2px;height:16px;background:var(--ind-l);"></div>
+          <div class="org-node tier2" style="--node-color:var(--violet);width:100%;padding:0.8rem 0.5rem;text-align:center;">
+            <div style="font-size:1.1rem;margin-bottom:0.4rem;">📦</div>
+            <div class="on-title" style="font-size:0.66rem;">Vendor &<br>Asset Officer</div>
+            <div class="on-role" style="font-size:0.48rem;margin-top:0.3rem;">Procurement</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:2px;height:16px;background:var(--ind-l);"></div>
+          <div class="org-node tier2" style="--node-color:var(--amber);width:100%;padding:0.8rem 0.5rem;text-align:center;">
+            <div style="font-size:1.1rem;margin-bottom:0.4rem;">🔧</div>
+            <div class="on-title" style="font-size:0.66rem;">Building Maint.<br>Supervisor</div>
+            <div class="on-role" style="font-size:0.48rem;margin-top:0.3rem;">Physical</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:2px;height:16px;background:var(--ind-l);"></div>
+          <div class="org-node tier2" style="--node-color:var(--indigo);width:100%;padding:0.8rem 0.5rem;text-align:center;">
+            <div style="font-size:1.1rem;margin-bottom:0.4rem;">📊</div>
+            <div class="on-title" style="font-size:0.66rem;">IT Operations<br>Analyst</div>
+            <div class="on-role" style="font-size:0.48rem;margin-top:0.3rem;">Analytics</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indirect oversight -->
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px dashed var(--border);">
+        <div style="font-family:var(--mono);font-size:0.56rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;text-align:center;">Indirect Oversight (Managed Third Parties)</div>
+        <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:0.6rem;">
+          <div class="org-node" style="--node-color:var(--text3);min-width:110px;padding:0.6rem 0.8rem;text-align:center;opacity:0.7;">
+            <div class="on-title" style="font-size:0.62rem;">ISP Providers</div>
+            <div class="on-role" style="font-size:0.46rem;">x12 circuits</div>
+          </div>
+          <div class="org-node" style="--node-color:var(--text3);min-width:110px;padding:0.6rem 0.8rem;text-align:center;opacity:0.7;">
+            <div class="on-title" style="font-size:0.62rem;">HVAC Contractors</div>
+            <div class="on-role" style="font-size:0.46rem;">All SA sites</div>
+          </div>
+          <div class="org-node" style="--node-color:var(--text3);min-width:110px;padding:0.6rem 0.8rem;text-align:center;opacity:0.7;">
+            <div class="on-title" style="font-size:0.62rem;">Electrical Contractors</div>
+            <div class="on-role" style="font-size:0.46rem;">Power continuity</div>
+          </div>
+          <div class="org-node" style="--node-color:var(--text3);min-width:110px;padding:0.6rem 0.8rem;text-align:center;opacity:0.7;">
+            <div class="on-title" style="font-size:0.62rem;">Security Vendors</div>
+            <div class="on-role" style="font-size:0.46rem;">Access + CCTV</div>
+          </div>
+          <div class="org-node" style="--node-color:var(--text3);min-width:110px;padding:0.6rem 0.8rem;text-align:center;opacity:0.7;">
+            <div class="on-title" style="font-size:0.62rem;">MSP Partners</div>
+            <div class="on-role" style="font-size:0.46rem;">Specialist support</div>
+          </div>
+          <div class="org-node" style="--node-color:var(--text3);min-width:110px;padding:0.6rem 0.8rem;text-align:center;opacity:0.7;">
+            <div class="on-title" style="font-size:0.62rem;">Cleaning Contractors</div>
+            <div class="on-role" style="font-size:0.46rem;">Facilities</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 2 — TEAM PROFILES
+════════════════════════════════════════════ -->
+<div class="tab" id="tab-team-profiles">
+  <div class="pg-hero">
+    <div class="pg-eye">Team Profiles · 10 Direct Reports</div>
+    <h1 class="pg-title">Meet the <em>Team</em></h1>
+    <p class="pg-sub">Detailed profiles of all 10 direct reports — their primary domain accountability, key responsibilities, and areas of focus for FY2025.</p>
+  </div>
+
+  <!-- IT Manager profile first -->
+  <div class="panel sp2">
+    <div class="ph"><span class="ph-t">Senior IT Infrastructure & Support Manager</span><span class="ph-b">PRIMARY ROLE · REPORTS TO CIO</span></div>
+    <div class="pb">
+      <div style="display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;">
+        <div style="flex:1;min-width:280px;">
+          <div class="pg-eye" style="margin-bottom:0.5rem;">Role Accountability</div>
+          <p style="font-size:0.74rem;color:var(--text2);line-height:1.7;font-weight:300;margin-bottom:1rem;">The Senior IT Infrastructure & Support Manager holds executive accountability for all IT operations, infrastructure delivery, cyber security posture, facilities management, vendor governance, and team development across ACG's 12-office estate. This role is the single accountable IT leader for R8.7 billion of consulting operations.</p>
+          <div class="co ci sp">
+            <div class="co-h">Primary Mandate</div>
+            <div class="co-b">Ensure ACG's 3,200 employees can work reliably, securely, and productively from any location — while continuously improving the capability of the IT function, managing costs within budget, and developing the 10-person team below.</div>
+          </div>
+        </div>
+        <div style="flex:1;min-width:280px;">
+          <div class="mm"><span class="mm-l">Reports to</span><span class="mm-v">Group CIO</span></div>
+          <div class="mm"><span class="mm-l">Direct reports</span><span class="mm-v">10</span></div>
+          <div class="mm"><span class="mm-l">Budget accountability</span><span class="mm-v">R42.1M FY2025</span></div>
+          <div class="mm"><span class="mm-l">Approval authority</span><span class="mm-v">Up to R500,000</span></div>
+          <div class="mm"><span class="mm-l">Users supported</span><span class="mm-v">3,200 across 12 offices</span></div>
+          <div class="mm"><span class="mm-l">SLA accountability</span><span class="mm-v">97.2% overall (May 2025)</span></div>
+          <div class="mm"><span class="mm-l">Governance forums</span><span class="mm-v">Weekly Ops · CAB · Monthly CIO · Quarterly Strategy</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g g3 sp2" style="gap:0.8rem;">
+
+    <div class="person-card" style="--pc-color:var(--teal);">
+      <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.8rem;">
+        <div class="pc-avatar" style="background:linear-gradient(135deg,var(--teal),#2DD4BF);">IL</div>
+        <div>
+          <div class="pc-name">Infrastructure Team Lead</div>
+          <div class="pc-role">Tier 3 Technical Lead</div>
+        </div>
+      </div>
+      <div class="pc-domain">Primary accountability for the on-premise server estate (VMware, 120 VMs), Azure hybrid infrastructure, backup and DR, and all P1 technical incident command. Process owner for Problem Management and post-incident reviews.</div>
+      <div class="pc-chips">
+        <span class="pc-chip">VMware vSphere</span>
+        <span class="pc-chip">Azure ASR</span>
+        <span class="pc-chip">Problem Mgmt</span>
+        <span class="pc-chip">P1 Tech Lead</span>
+        <span class="pc-chip">PIR ownership</span>
+        <span class="pc-chip">DR testing</span>
+      </div>
+    </div>
+
+    <div class="person-card" style="--pc-color:var(--teal);">
+      <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.8rem;">
+        <div class="pc-avatar" style="background:linear-gradient(135deg,#0E6B78,var(--teal));">DL</div>
+        <div>
+          <div class="pc-name">Desktop Support Lead</div>
+          <div class="pc-role">Tier 2 EUC Lead</div>
+        </div>
+      </div>
+      <div class="pc-domain">Leads the EUC engineering function covering hardware diagnostics, device rebuild, Intune/Autopilot pipeline, application packaging, and all escalated T1 endpoint issues. Owns the device refresh programme and FCR improvement initiative.</div>
+      <div class="pc-chips">
+        <span class="pc-chip">Intune / Autopilot</span>
+        <span class="pc-chip">Device lifecycle</span>
+        <span class="pc-chip">BitLocker</span>
+        <span class="pc-chip">App packaging</span>
+        <span class="pc-chip">Teams Rooms</span>
+        <span class="pc-chip">FCR lead</span>
+      </div>
+    </div>
+
+    <div class="person-card" style="--pc-color:var(--indigo);">
+      <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.8rem;">
+        <div class="pc-avatar" style="background:linear-gradient(135deg,var(--indigo),var(--indigo2));">SS</div>
+        <div>
+          <div class="pc-name">Service Desk Supervisor</div>
+          <div class="pc-role">Tier 1 Operations Lead</div>
+        </div>
+      </div>
+      <div class="pc-domain">Owns Tier 1 service delivery — first contact for all 3,200 users. Responsible for SLA compliance, FCR rate, CSAT scores, ticket quality, and the P1 communications officer role. Manages the service desk team and on-call scheduling.</div>
+      <div class="pc-chips">
+        <span class="pc-chip">SLA compliance</span>
+        <span class="pc-chip">CSAT / FCR</span>
+        <span class="pc-chip">P1 comms officer</span>
+        <span class="pc-chip">ITSM management</span>
+        <span class="pc-chip">KB programme</span>
+        <span class="pc-chip">On-call rota</span>
+      </div>
+    </div>
+
+    <div class="person-card" style="--pc-color:var(--rose);">
+      <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.8rem;">
+        <div class="pc-avatar" style="background:linear-gradient(135deg,var(--rose),var(--rose2));">SA</div>
+        <div>
+          <div class="pc-name">Security Administrator</div>
+          <div class="pc-role">Security Operations</div>
+        </div>
+      </div>
+      <div class="pc-domain">Owns ACG's security posture — SIEM (Azure Sentinel), EDR, patch governance, vulnerability management, MFA, Conditional Access, and PAM. POPIA breach assessment lead. Drives ISO 27001 certification programme and phishing simulations.</div>
+      <div class="pc-chips">
+        <span class="pc-chip">Azure Sentinel</span>
+        <span class="pc-chip">EDR</span>
+        <span class="pc-chip">Patch governance</span>
+        <span class="pc-chip">ISO 27001</span>
+        <span class="pc-chip">POPIA</span>
+        <span class="pc-chip">PAM</span>
+      </div>
+    </div>
+
+    <div class="person-card" style="--pc-color:var(--emerald);">
+      <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.8rem;">
+        <div class="pc-avatar" style="background:linear-gradient(135deg,var(--emerald),var(--em2));">SE</div>
+        <div>
+          <div class="pc-name">Systems Engineer</div>
+          <div class="pc-role">Infrastructure T3 Specialist</div>
+        </div>
+      </div>
+      <div class="pc-domain">Responsible for the Windows Server estate, Azure IaaS workloads, backup infrastructure, ASR configuration and testing, and Azure FinOps. Primary technical executor for DR failover events. Leads Reserved Instance conversion programme.</div>
+      <div class="pc-chips">
+        <span class="pc-chip">Windows Server 2022</span>
+        <span class="pc-chip">Azure IaaS</span>
+        <span class="pc-chip">Azure Backup</span>
+        <span class="pc-chip">FinOps</span>
+        <span class="pc-chip">ASR</span>
+        <span class="pc-chip">DR execution</span>
+      </div>
+    </div>
+
+    <div class="person-card" style="--pc-color:var(--teal);">
+      <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.8rem;">
+        <div class="pc-avatar" style="background:linear-gradient(135deg,#0A6B6B,var(--teal2));">NE</div>
+        <div>
+          <div class="pc-name">Network Engineer</div>
+          <div class="pc-role">Network & Connectivity</div>
+        </div>
+      </div>
+      <div class="pc-domain">Manages the SD-WAN fabric, Cisco core switching, Fortinet firewalls, ISP relationships, VPN infrastructure, and enterprise 802.1X Wi-Fi. Owns all network P1/P2 incidents and the SD-WAN failover programme. ISP SLA monitoring.</div>
+      <div class="pc-chips">
+        <span class="pc-chip">SD-WAN</span>
+        <span class="pc-chip">Fortinet</span>
+        <span class="pc-chip">Cisco</span>
+        <span class="pc-chip">VPN</span>
+        <span class="pc-chip">ISP mgmt</span>
+        <span class="pc-chip">Wi-Fi 802.1X</span>
+      </div>
+    </div>
+
+    <div class="person-card" style="--pc-color:var(--amber);">
+      <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.8rem;">
+        <div class="pc-avatar" style="background:linear-gradient(135deg,var(--amber),var(--amber2));">FC</div>
+        <div>
+          <div class="pc-name">Facilities Coordinator</div>
+          <div class="pc-role">Physical Infrastructure</div>
+        </div>
+      </div>
+      <div class="pc-domain">Manages HVAC, UPS, generators, electrical contractors, ISP circuit physical infrastructure, and building maintenance scheduling across ACG's SA office portfolio. Key role in power continuity and DR workspace management.</div>
+      <div class="pc-chips">
+        <span class="pc-chip">HVAC management</span>
+        <span class="pc-chip">UPS / Generator</span>
+        <span class="pc-chip">Contractor mgmt</span>
+        <span class="pc-chip">PMP ownership</span>
+        <span class="pc-chip">DR workspace</span>
+        <span class="pc-chip">ISP physical</span>
+      </div>
+    </div>
+
+    <div class="person-card" style="--pc-color:var(--violet);">
+      <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.8rem;">
+        <div class="pc-avatar" style="background:linear-gradient(135deg,var(--violet),#C084FC);">VA</div>
+        <div>
+          <div class="pc-name">Vendor & Asset Officer</div>
+          <div class="pc-role">Procurement & Asset Mgmt</div>
+        </div>
+      </div>
+      <div class="pc-domain">Maintains the IT asset register (4,050+ assets), manages all procurement processes, vendor performance scorecards, contract register, and licence reconciliation. Single custodian of ACG's Effective Licence Position.</div>
+      <div class="pc-chips">
+        <span class="pc-chip">Asset register</span>
+        <span class="pc-chip">Vendor scorecards</span>
+        <span class="pc-chip">Contract register</span>
+        <span class="pc-chip">Licence ELP</span>
+        <span class="pc-chip">PO process</span>
+        <span class="pc-chip">Disposal certs</span>
+      </div>
+    </div>
+
+    <div class="person-card" style="--pc-color:var(--amber);">
+      <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.8rem;">
+        <div class="pc-avatar" style="background:linear-gradient(135deg,#8B6A10,var(--amber));">BM</div>
+        <div>
+          <div class="pc-name">Building Maintenance Supervisor</div>
+          <div class="pc-role">Physical Plant Operations</div>
+        </div>
+      </div>
+      <div class="pc-domain">Executes the Planned Maintenance Programme for all physical building infrastructure — generator monthly checks, emergency lighting, access control systems, routine building maintenance, and facilities incident first response after hours.</div>
+      <div class="pc-chips">
+        <span class="pc-chip">Generator ops</span>
+        <span class="pc-chip">PMP execution</span>
+        <span class="pc-chip">Access control</span>
+        <span class="pc-chip">Emergency lighting</span>
+        <span class="pc-chip">Maintenance log</span>
+        <span class="pc-chip">After-hours physical</span>
+      </div>
+    </div>
+
+    <div class="person-card" style="--pc-color:var(--indigo);">
+      <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.8rem;">
+        <div class="pc-avatar" style="background:linear-gradient(135deg,var(--indigo),var(--indigo2));">OA</div>
+        <div>
+          <div class="pc-name">IT Operations Analyst</div>
+          <div class="pc-role">Analytics & Reporting</div>
+        </div>
+      </div>
+      <div class="pc-domain">Produces all IT performance reports, maintains the KPI dashboard, monitors Azure costs and capacity thresholds, manages the CSI register, and conducts incident trend analysis. The data conscience of the IT function.</div>
+      <div class="pc-chips">
+        <span class="pc-chip">KPI reporting</span>
+        <span class="pc-chip">Azure Monitor</span>
+        <span class="pc-chip">CSI register</span>
+        <span class="pc-chip">CIO reports</span>
+        <span class="pc-chip">Trend analysis</span>
+        <span class="pc-chip">CMDB accuracy</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 3 — OPERATING MODEL
+════════════════════════════════════════════ -->
+<div class="tab" id="tab-operating-model">
+  <div class="pg-hero">
+    <div class="pg-eye">IT Operating Model · ITIL v4 Aligned</div>
+    <h1 class="pg-title">How the Team <em>Operates</em></h1>
+    <p class="pg-sub">ACG's IT Operating Model defines the structural principles, service delivery approach, and operating layers through which the IT function delivers consistent, reliable, and continuously improving services to 3,200 users across 12 offices.</p>
+  </div>
+
+  <div class="g g4 sp">
+    <div class="sc" style="--ac:var(--indigo);"><div class="sc-l">Framework</div><div class="sc-v" style="color:var(--indigo2);font-size:1.8rem;">ITIL v4</div><div class="sc-m">Service management aligned</div><div class="sc-d d-g">ISO 20000 path</div></div>
+    <div class="sc" style="--ac:var(--teal);"><div class="sc-l">Service Model</div><div class="sc-v" style="color:var(--teal2);font-size:1.8rem;">3-Tier</div><div class="sc-m">T1 → T2 → T3 escalation</div><div class="sc-d d-g">+ T4 vendor</div></div>
+    <div class="sc" style="--ac:var(--emerald);"><div class="sc-l">Coverage</div><div class="sc-v" style="color:var(--em2);font-size:1.8rem;">24/7</div><div class="sc-m">On-call rotation outside hours</div><div class="sc-d d-g">10-min callback SLA</div></div>
+    <div class="sc" style="--ac:var(--amber);"><div class="sc-l">Maturity Level</div><div class="sc-v" style="color:var(--amber2);font-size:1.8rem;">3.1/5</div><div class="sc-m">Defined → Managed journey</div><div class="sc-d d-a">Target: 4.0 FY2026</div></div>
+  </div>
+
+  <div class="panel sp">
+    <div class="ph"><span class="ph-t">IT Operating Model — Seven Layers</span><span class="ph-b">STRUCTURAL FRAMEWORK</span></div>
+    <div class="pb">
+      <div class="om-layer" style="--layer-c:var(--indigo);">
+        <div class="om-num">7</div>
+        <div class="om-info">
+          <div class="om-title">Governance & Reporting</div>
+          <div class="om-desc">The oversight layer — weekly ops reviews, monthly CIO reporting, quarterly strategy sessions, CAB, and annual BCP exercises. This layer ensures performance is measured, risks are visible, and decisions are made with full information.</div>
+          <div class="om-chips">
+            <span class="om-chip">Weekly Ops Review</span>
+            <span class="om-chip">CAB</span>
+            <span class="om-chip">Monthly CIO Report</span>
+            <span class="om-chip">Quarterly Strategy</span>
+            <span class="om-chip">Annual BCP Exercise</span>
+          </div>
+        </div>
+        <div class="om-right">
+          <div class="om-kpi">Chair: IT Manager<br>Forum: Every cadence<br>Output: CIO report monthly</div>
+        </div>
+      </div>
+
+      <div class="om-layer" style="--layer-c:var(--violet);">
+        <div class="om-num">6</div>
+        <div class="om-info">
+          <div class="om-title">Continual Service Improvement</div>
+          <div class="om-desc">The improvement engine — CSI register with 14 initiatives, PIR-driven lessons, CSAT analysis, SLA breach investigation, and the savings programme. Every deficiency feeds a documented improvement action.</div>
+          <div class="om-chips">
+            <span class="om-chip">CSI Register (14 items)</span>
+            <span class="om-chip">PIR process</span>
+            <span class="om-chip">Lessons Register</span>
+            <span class="om-chip">Savings R1.125M target</span>
+          </div>
+        </div>
+        <div class="om-right">
+          <div class="om-kpi">Owner: IT Ops Analyst<br>Review: Monthly<br>PIR: Per P1</div>
+        </div>
+      </div>
+
+      <div class="om-layer" style="--layer-c:var(--rose);">
+        <div class="om-num">5</div>
+        <div class="om-info">
+          <div class="om-title">Security & Compliance</div>
+          <div class="om-desc">The protection layer — identity security, threat detection, vulnerability management, POPIA compliance, and the ISO 27001 certification journey. Security is non-negotiable and runs across all other layers.</div>
+          <div class="om-chips">
+            <span class="om-chip">Azure Sentinel SIEM</span>
+            <span class="om-chip">EDR 100%</span>
+            <span class="om-chip">MFA 100%</span>
+            <span class="om-chip">Patch governance</span>
+            <span class="om-chip">ISO 27001 programme</span>
+          </div>
+        </div>
+        <div class="om-right">
+          <div class="om-kpi">Owner: Security Admin<br>SIEM: 24/7<br>Patch SLA: 72hr critical</div>
+        </div>
+      </div>
+
+      <div class="om-layer" style="--layer-c:var(--emerald);">
+        <div class="om-num">4</div>
+        <div class="om-info">
+          <div class="om-title">Infrastructure & Cloud Management</div>
+          <div class="om-desc">The platform layer — VMware, Azure hybrid, networking, backup, DR, and capacity management. The foundational reliability of all services rests on this layer. RTO 4 hours, RPO 30 minutes, 99.94% network availability.</div>
+          <div class="om-chips">
+            <span class="om-chip">VMware 120 VMs</span>
+            <span class="om-chip">Azure ASR</span>
+            <span class="om-chip">Azure Backup</span>
+            <span class="om-chip">SD-WAN fabric</span>
+            <span class="om-chip">Fortinet perimeter</span>
+          </div>
+        </div>
+        <div class="om-right">
+          <div class="om-kpi">Owner: Infra Team Lead<br>Uptime: 99.94%<br>Backup: 99.6%</div>
+        </div>
+      </div>
+
+      <div class="om-layer" style="--layer-c:var(--amber);">
+        <div class="om-num">3</div>
+        <div class="om-info">
+          <div class="om-title">Vendor & Facilities Management</div>
+          <div class="om-desc">The supply chain layer — 20+ managed vendor relationships, physical building infrastructure, UPS/generator maintenance, access control, and the Planned Maintenance Programme. Physical and digital infrastructure are co-managed by design.</div>
+          <div class="om-chips">
+            <span class="om-chip">Vendor scorecards</span>
+            <span class="om-chip">Contract register</span>
+            <span class="om-chip">PMP execution</span>
+            <span class="om-chip">Power continuity</span>
+            <span class="om-chip">Physical security</span>
+          </div>
+        </div>
+        <div class="om-right">
+          <div class="om-kpi">Owner: Vendor & Asset Officer<br>PMP: 98%+ completion<br>Contract: 100% current</div>
+        </div>
+      </div>
+
+      <div class="om-layer" style="--layer-c:var(--teal);">
+        <div class="om-num">2</div>
+        <div class="om-info">
+          <div class="om-title">End User Computing & Support Tiers</div>
+          <div class="om-desc">The user-facing layer — 3-tier support model (T1 service desk, T2 desktop engineering, T3 infrastructure), JML lifecycle, device deployment, and all user-facing service delivery. CSAT 4.3/5, SLA compliance 97.2%.</div>
+          <div class="om-chips">
+            <span class="om-chip">T1/T2/T3 model</span>
+            <span class="om-chip">SLA 97.2%</span>
+            <span class="om-chip">CSAT 4.3/5</span>
+            <span class="om-chip">Autopilot deploy</span>
+            <span class="om-chip">JML process</span>
+          </div>
+        </div>
+        <div class="om-right">
+          <div class="om-kpi">Owner: SD Supervisor<br>FCR: 66% (target 70%)<br>MTTR P1: 2.8hr</div>
+        </div>
+      </div>
+
+      <div class="om-layer" style="--layer-c:var(--indigo);">
+        <div class="om-num">1</div>
+        <div class="om-info">
+          <div class="om-title">Incident, Problem & Change Management</div>
+          <div class="om-desc">The service stability foundation — ITIL-aligned incident management (P1–P4), structured problem management with 5-Whys RCA, weekly CAB, and a change model that prevented any environment-caused P1 incidents in Q1 2025.</div>
+          <div class="om-chips">
+            <span class="om-chip">P1–P4 priority model</span>
+            <span class="om-chip">CAB weekly</span>
+            <span class="om-chip">PIR mandatory</span>
+            <span class="om-chip">RCA 5-Whys</span>
+            <span class="om-chip">KEDB</span>
+          </div>
+        </div>
+        <div class="om-right">
+          <div class="om-kpi">Owner: IT Manager / Infra Lead<br>P1 RTO: 4hr<br>PIR: within 5 days</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="co ci">
+    <div class="co-h">Operating Model Design Rationale</div>
+    <div class="co-b">ACG's operating model integrates seven layers that span technical delivery, physical infrastructure, vendor relationships, and governance — all under a single management line. This is deliberate: a generator failure and a ransomware attack are both the IT Manager's problem, and they must be managed by a team that understands both. The co-management of facilities, vendors, and technology within one structure eliminates the gaps that cause avoidable incidents.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 4 — RESPONSIBILITIES
+════════════════════════════════════════════ -->
+<div class="tab" id="tab-responsibilities">
+  <div class="pg-hero">
+    <div class="pg-eye">Role Responsibilities · Accountability Framework</div>
+    <h1 class="pg-title">Who Owns <em>What</em></h1>
+    <p class="pg-sub">Clear accountability is the foundation of operational excellence. Every process, every system, and every outcome at ACG IT has a named owner. This section maps primary responsibilities to roles.</p>
+  </div>
+
+  <div class="g g2 sp2">
+    <div class="panel">
+      <div class="ph"><span class="ph-t">Infrastructure Team Lead</span><span class="ph-b">T3 LEAD</span></div>
+      <div class="pb">
+        <div class="resp-row"><div class="resp-dot" style="background:var(--teal);"></div><div class="resp-content"><div class="resp-title">VMware cluster & server estate management</div><div class="resp-detail">8 physical hosts, 120 VMs, SAN storage, vCenter administration, VM provisioning and decommission</div></div><span class="resp-tag"><span class="tag t-t">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--teal);"></div><div class="resp-content"><div class="resp-title">P1 technical incident command</div><div class="resp-detail">Technical lead on all P1 bridge calls; directs T3 workstreams; provides IC updates every 15–30 minutes</div></div><span class="resp-tag"><span class="tag t-t">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--teal);"></div><div class="resp-content"><div class="resp-title">Problem management process owner</div><div class="resp-detail">Raises all mandatory problem records; chairs PIRs; owns root cause analysis; KEDB governance</div></div><span class="resp-tag"><span class="tag t-t">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--teal);"></div><div class="resp-content"><div class="resp-title">DR testing and Azure ASR</div><div class="resp-detail">Quarterly ASR failover tests; runbook currency; RTO/RPO achievement tracking</div></div><span class="resp-tag"><span class="tag t-t">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--teal);"></div><div class="resp-content"><div class="resp-title">CAB technical authority</div><div class="resp-detail">RFC technical review; rollback plan validation; post-change verification leadership</div></div><span class="resp-tag"><span class="tag t-i">SHARED</span></span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="ph-t">Service Desk Supervisor</span><span class="ph-b">T1 LEAD</span></div>
+      <div class="pb">
+        <div class="resp-row"><div class="resp-dot" style="background:var(--indigo);"></div><div class="resp-content"><div class="resp-title">Tier 1 operations and SLA compliance</div><div class="resp-detail">All T1 ticket quality, FCR rate, SLA attainment, escalation quality, and backlog management</div></div><span class="resp-tag"><span class="tag t-i">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--indigo);"></div><div class="resp-content"><div class="resp-title">P1 Communications Officer</div><div class="resp-detail">All stakeholder notifications during P1; 30-minute update cadence; resolution announcements</div></div><span class="resp-tag"><span class="tag t-i">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--indigo);"></div><div class="resp-content"><div class="resp-title">CSAT and user satisfaction</div><div class="resp-detail">Survey programme management; low-score investigation; improvement actions</div></div><span class="resp-tag"><span class="tag t-i">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--indigo);"></div><div class="resp-content"><div class="resp-title">On-call rota management</div><div class="resp-detail">Monthly rota publication; swap approval; compliance monitoring</div></div><span class="resp-tag"><span class="tag t-i">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--indigo);"></div><div class="resp-content"><div class="resp-title">Knowledge base programme</div><div class="resp-detail">KB article publication; self-service adoption tracking; agent knowledge quality</div></div><span class="resp-tag"><span class="tag t-i">PRIMARY</span></span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="ph-t">Security Administrator</span><span class="ph-b">SEC OPS</span></div>
+      <div class="pb">
+        <div class="resp-row"><div class="resp-dot" style="background:var(--rose);"></div><div class="resp-content"><div class="resp-title">SIEM monitoring and alert triage</div><div class="resp-detail">Azure Sentinel daily review; P1 alert response within 2 hours; SOAR readiness</div></div><span class="resp-tag"><span class="tag t-r">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--rose);"></div><div class="resp-content"><div class="resp-title">Patch compliance governance</div><div class="resp-detail">Weekly compliance reports; WSUS exclusion list; mobile patch remediation; critical CVE 72hr SLA</div></div><span class="resp-tag"><span class="tag t-r">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--rose);"></div><div class="resp-content"><div class="resp-title">MFA, Conditional Access, and PAM</div><div class="resp-detail">100% MFA enforcement; CA policy management; PAM session governance; break-glass accounts</div></div><span class="resp-tag"><span class="tag t-r">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--rose);"></div><div class="resp-content"><div class="resp-title">ISO 27001 and POPIA compliance</div><div class="resp-detail">Certification programme ownership; DPA management; supplier security assessments; breach assessment</div></div><span class="resp-tag"><span class="tag t-r">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--rose);"></div><div class="resp-content"><div class="resp-title">Security containment (S1/S2 incidents)</div><div class="resp-detail">Containment-first protocol; device isolation; account suspension; forensic preservation</div></div><span class="resp-tag"><span class="tag t-r">PRIMARY</span></span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="ph-t">IT Operations Analyst</span><span class="ph-b">ANALYTICS</span></div>
+      <div class="pb">
+        <div class="resp-row"><div class="resp-dot" style="background:var(--indigo);"></div><div class="resp-content"><div class="resp-title">KPI dashboard and CIO report production</div><div class="resp-detail">Monthly CIO report by 5th working day; weekly KPI dashboard; trend analysis</div></div><span class="resp-tag"><span class="tag t-i">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--indigo);"></div><div class="resp-content"><div class="resp-title">Azure cost management and reporting</div><div class="resp-detail">Monthly Azure cost report; anomaly detection; right-sizing recommendations; orphan cleanup</div></div><span class="resp-tag"><span class="tag t-i">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--indigo);"></div><div class="resp-content"><div class="resp-title">CSI register management</div><div class="resp-detail">Register currency; progress tracking; savings reporting; overdue escalation flagging</div></div><span class="resp-tag"><span class="tag t-i">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--indigo);"></div><div class="resp-content"><div class="resp-title">Capacity monitoring and alerts</div><div class="resp-detail">Azure Monitor threshold management; monthly capacity reports; 80% alert governance</div></div><span class="resp-tag"><span class="tag t-i">PRIMARY</span></span></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--indigo);"></div><div class="resp-content"><div class="resp-title">CMDB accuracy governance</div><div class="resp-detail">Monthly completeness audit; discrepancy reporting; quarterly physical audit coordination</div></div><span class="resp-tag"><span class="tag t-i">PRIMARY</span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 5 — RACI MATRIX
+════════════════════════════════════════════ -->
+<div class="tab" id="tab-raci">
+  <div class="pg-hero">
+    <div class="pg-eye">RACI Matrix · Accountability Framework</div>
+    <h1 class="pg-title">Who Does <em>What</em></h1>
+    <p class="pg-sub">Responsible · Accountable · Consulted · Informed. Every key process and outcome mapped to the team. No ambiguity, no gaps, no diffused ownership.</p>
+  </div>
+
+  <div class="panel sp2">
+    <div class="ph"><span class="ph-t">RACI Matrix — Key Activities</span><span class="ph-b">IT TEAM · FY2025</span></div>
+    <div style="overflow-x:auto;">
+      <table class="dt" style="min-width:1000px;">
+        <thead>
+          <tr>
+            <th style="min-width:220px;">Activity</th>
+            <th style="text-align:center;">IT Manager</th>
+            <th style="text-align:center;">Infra Lead</th>
+            <th style="text-align:center;">Desktop Lead</th>
+            <th style="text-align:center;">SD Supv</th>
+            <th style="text-align:center;">Sec Admin</th>
+            <th style="text-align:center;">Net Eng</th>
+            <th style="text-align:center;">Sys Eng</th>
+            <th style="text-align:center;">Fac Coord</th>
+            <th style="text-align:center;">Vendor Off</th>
+            <th style="text-align:center;">IT Ops Analyst</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:rgba(99,102,241,0.04);"><td class="td-p" colspan="11" style="color:var(--indigo2);padding:0.5rem 0.9rem;font-size:0.64rem;font-family:var(--mono);letter-spacing:0.08em;">INCIDENT MANAGEMENT</td></tr>
+          <tr><td class="td-p">P1 Incident Command</td><td class="raci-cell rc-a">A</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td></tr>
+          <tr><td class="td-p">P1 Stakeholder Communication</td><td class="raci-cell rc-a">A</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td></tr>
+          <tr><td class="td-p">P2 Incident Management</td><td class="raci-cell rc-a">A</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td></tr>
+          <tr><td class="td-p">P3/P4 Resolution</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-x">—</td><td class="raci-cell rc-x">—</td><td class="raci-cell rc-i">I</td></tr>
+          <tr><td class="td-p">Post-Incident Review</td><td class="raci-cell rc-a">A</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td></tr>
+
+          <tr style="background:rgba(99,102,241,0.04);"><td class="td-p" colspan="11" style="color:var(--indigo2);padding:0.5rem 0.9rem;font-size:0.64rem;font-family:var(--mono);letter-spacing:0.08em;">CHANGE & PROBLEM MANAGEMENT</td></tr>
+          <tr><td class="td-p">CAB Chair & Change Approval</td><td class="raci-cell rc-a">A/R</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td></tr>
+          <tr><td class="td-p">Problem Record Management</td><td class="raci-cell rc-a">A</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-x">—</td><td class="raci-cell rc-x">—</td><td class="raci-cell rc-i">I</td></tr>
+          <tr><td class="td-p">Emergency Change Authorisation</td><td class="raci-cell rc-a">A/R</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td></tr>
+
+          <tr style="background:rgba(99,102,241,0.04);"><td class="td-p" colspan="11" style="color:var(--indigo2);padding:0.5rem 0.9rem;font-size:0.64rem;font-family:var(--mono);letter-spacing:0.08em;">SECURITY</td></tr>
+          <tr><td class="td-p">Security Incident Containment</td><td class="raci-cell rc-a">A</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td></tr>
+          <tr><td class="td-p">Patch Compliance Governance</td><td class="raci-cell rc-a">A</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-x">—</td><td class="raci-cell rc-x">—</td><td class="raci-cell rc-c">C</td></tr>
+          <tr><td class="td-p">POPIA Breach Notification</td><td class="raci-cell rc-a">A</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td></tr>
+
+          <tr style="background:rgba(99,102,241,0.04);"><td class="td-p" colspan="11" style="color:var(--indigo2);padding:0.5rem 0.9rem;font-size:0.64rem;font-family:var(--mono);letter-spacing:0.08em;">VENDOR, ASSET & FINANCE</td></tr>
+          <tr><td class="td-p">Vendor Performance Review</td><td class="raci-cell rc-a">A</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-i">I</td></tr>
+          <tr><td class="td-p">Asset Register Accuracy</td><td class="raci-cell rc-a">A</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-c">C</td></tr>
+          <tr><td class="td-p">IT Budget Management</td><td class="raci-cell rc-a">A/R</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-r">R</td></tr>
+
+          <tr style="background:rgba(99,102,241,0.04);"><td class="td-p" colspan="11" style="color:var(--indigo2);padding:0.5rem 0.9rem;font-size:0.64rem;font-family:var(--mono);letter-spacing:0.08em;">GOVERNANCE & REPORTING</td></tr>
+          <tr><td class="td-p">CSI Register Ownership</td><td class="raci-cell rc-a">A</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-r">R</td></tr>
+          <tr><td class="td-p">KPI Reporting to CIO</td><td class="raci-cell rc-a">A/R</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-r">R</td></tr>
+          <tr><td class="td-p">Facilities Incident Response</td><td class="raci-cell rc-a">A</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td></tr>
+          <tr><td class="td-p">DR Declaration & Invocation</td><td class="raci-cell rc-a">A/R</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-i">I</td><td class="raci-cell rc-c">C</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-r">R</td><td class="raci-cell rc-i">I</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0.8rem 1.2rem;font-family:var(--mono);font-size:0.54rem;color:var(--text3);border-top:1px solid var(--border);display:flex;gap:1.5rem;flex-wrap:wrap;">
+      <span><span class="raci-cell rc-a" style="display:inline-block;width:20px;height:20px;border-radius:4px;text-align:center;line-height:20px;font-size:0.62rem;">A</span> Accountable</span>
+      <span><span class="raci-cell rc-r" style="display:inline-block;width:20px;height:20px;border-radius:4px;text-align:center;line-height:20px;font-size:0.62rem;">R</span> Responsible</span>
+      <span><span class="raci-cell rc-c" style="display:inline-block;width:20px;height:20px;border-radius:4px;text-align:center;line-height:20px;font-size:0.62rem;">C</span> Consulted</span>
+      <span><span class="raci-cell rc-i" style="display:inline-block;width:20px;height:20px;border-radius:4px;text-align:center;line-height:20px;font-size:0.62rem;">I</span> Informed</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 6 — GOVERNANCE CADENCE
+════════════════════════════════════════════ -->
+<div class="tab" id="tab-governance">
+  <div class="pg-hero">
+    <div class="pg-eye">Governance Cadence · Meeting & Review Schedule</div>
+    <h1 class="pg-title">Governance <em>Rhythm</em></h1>
+    <p class="pg-sub">A structured operating cadence ensures every performance signal is reviewed, every risk is monitored, and every improvement is tracked. The cadence runs from daily standups to annual strategy reviews — all with defined owners, outputs, and escalation paths.</p>
+  </div>
+
+  <div class="g g2 sp2">
+    <div class="panel">
+      <div class="ph"><span class="ph-t">Meeting & Review Cadence</span><span class="ph-b">ALL GOVERNANCE FORUMS</span></div>
+      <div class="pb">
+
+        <div style="font-family:var(--mono);font-size:0.58rem;color:var(--indigo2);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.8rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">DAILY</div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Daily</span>
+          <div><div class="cadence-name">Morning Ops Check</div><div class="cadence-sub">Open P1/P2 status · Backup failures · SIEM alerts overnight</div></div>
+          <span class="cadence-owner">IT Ops Analyst</span>
+        </div>
+
+        <div style="font-family:var(--mono);font-size:0.58rem;color:var(--indigo2);letter-spacing:0.1em;text-transform:uppercase;margin:0.8rem 0 0.5rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">WEEKLY</div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Mon</span>
+          <div><div class="cadence-name">Change Advisory Board (CAB)</div><div class="cadence-sub">All RFCs reviewed · change schedule approved · emergency changes retrospectively reviewed</div></div>
+          <span class="cadence-owner">IT Manager</span>
+        </div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Tue</span>
+          <div><div class="cadence-name">Weekly Operations Review</div><div class="cadence-sub">SLA review · incidents · open PIR actions · CSI progress · upcoming changes</div></div>
+          <span class="cadence-owner">IT Manager (all team)</span>
+        </div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Wed</span>
+          <div><div class="cadence-name">P1/P2 Post-Incident Review (if triggered)</div><div class="cadence-sub">Timeline · root cause · lessons · action assignment</div></div>
+          <span class="cadence-owner">Infra Team Lead</span>
+        </div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Fri</span>
+          <div><div class="cadence-name">Weekly KPI Dashboard Published</div><div class="cadence-sub">SLA compliance · FCR · backlog · SIEM · patch · published to SharePoint</div></div>
+          <span class="cadence-owner">IT Ops Analyst</span>
+        </div>
+
+        <div style="font-family:var(--mono);font-size:0.58rem;color:var(--indigo2);letter-spacing:0.1em;text-transform:uppercase;margin:0.8rem 0 0.5rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">MONTHLY</div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Monthly</span>
+          <div><div class="cadence-name">CIO Monthly IT Governance Report</div><div class="cadence-sub">Full KPI scorecard · risk register · security posture · financial position · actions</div></div>
+          <span class="cadence-owner">IT Manager → CIO</span>
+        </div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Monthly</span>
+          <div><div class="cadence-name">Service Review Meetings (per tower)</div><div class="cadence-sub">Domain-level KPI review · CSI progress · improvement actions per service tower</div></div>
+          <span class="cadence-owner">IT Manager + leads</span>
+        </div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Monthly</span>
+          <div><div class="cadence-name">Azure Cost Review</div><div class="cadence-sub">Spend vs. budget · anomalies · optimisation actions · RI utilisation</div></div>
+          <span class="cadence-owner">IT Ops Analyst</span>
+        </div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Monthly</span>
+          <div><div class="cadence-name">Vendor Performance Review</div><div class="cadence-sub">Critical vendor SLA scorecards · PIP reviews · renewal pipeline</div></div>
+          <span class="cadence-owner">Vendor & Asset Officer</span>
+        </div>
+
+        <div style="font-family:var(--mono);font-size:0.58rem;color:var(--indigo2);letter-spacing:0.1em;text-transform:uppercase;margin:0.8rem 0 0.5rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">QUARTERLY & ANNUAL</div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Quarterly</span>
+          <div><div class="cadence-name">IT Strategy & Investment Board</div><div class="cadence-sub">Technology roadmap · investment proposals · DR test results · maturity progress</div></div>
+          <span class="cadence-owner">IT Manager → CIO</span>
+        </div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Quarterly</span>
+          <div><div class="cadence-name">DR Failover Test</div><div class="cadence-sub">ASR or network failover test · RTO/RPO validation · test report</div></div>
+          <span class="cadence-owner">Infra Team Lead</span>
+        </div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Quarterly</span>
+          <div><div class="cadence-name">Asset Register Audit</div><div class="cadence-sub">Physical count vs CMDB · discrepancy resolution · EOL forecast update</div></div>
+          <span class="cadence-owner">Vendor & Asset Officer</span>
+        </div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Annual</span>
+          <div><div class="cadence-name">Full BCP Exercise</div><div class="cadence-sub">Multi-scenario exercise · full team + CIO + business units · exercise report</div></div>
+          <span class="cadence-owner">IT Manager</span>
+        </div>
+        <div class="cadence-item">
+          <span class="cadence-freq">Annual</span>
+          <div><div class="cadence-name">Framework & Model Review</div><div class="cadence-sub">All governance frameworks reviewed · maturity reassessment · roadmap updated</div></div>
+          <span class="cadence-owner">IT Manager → CIO approval</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel sp">
+        <div class="ph"><span class="ph-t">Individual Engagement Cadence</span><span class="ph-b">PEOPLE MANAGEMENT</span></div>
+        <div class="pb">
+          <div class="cadence-item">
+            <span class="cadence-freq" style="background:var(--teal-l);border-color:var(--teal-b);color:var(--teal2);">Fortnightly</span>
+            <div><div class="cadence-name">1-on-1 Meetings</div><div class="cadence-sub">Performance · development · wellbeing · blockers</div></div>
+            <span class="cadence-owner">IT Manager (each DR)</span>
+          </div>
+          <div class="cadence-item">
+            <span class="cadence-freq" style="background:var(--teal-l);border-color:var(--teal-b);color:var(--teal2);">Quarterly</span>
+            <div><div class="cadence-name">Skills Development Review</div><div class="cadence-sub">Training progress · certification targets · career goals</div></div>
+            <span class="cadence-owner">IT Manager</span>
+          </div>
+          <div class="cadence-item">
+            <span class="cadence-freq" style="background:var(--teal-l);border-color:var(--teal-b);color:var(--teal2);">Quarterly</span>
+            <div><div class="cadence-name">Skip-Level Conversations</div><div class="cadence-sub">IT Manager with all team (skip level) · culture · wellbeing</div></div>
+            <span class="cadence-owner">IT Manager</span>
+          </div>
+          <div class="cadence-item">
+            <span class="cadence-freq" style="background:var(--teal-l);border-color:var(--teal-b);color:var(--teal2);">Annual</span>
+            <div><div class="cadence-name">Annual Performance Review</div><div class="cadence-sub">Full year assessment · objectives for next period · scorecard</div></div>
+            <span class="cadence-owner">IT Manager</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel sp">
+        <div class="ph"><span class="ph-t">Key Governance Outputs</span></div>
+        <div class="pb">
+          <div class="mm"><span class="mm-l">Weekly KPI Dashboard</span><span class="mm-v">Published Fridays to IT SharePoint</span></div>
+          <div class="mm"><span class="mm-l">Monthly CIO Report</span><span class="mm-v">5th working day each month</span></div>
+          <div class="mm"><span class="mm-l">Change Schedule</span><span class="mm-v">Published within 2hrs of Monday CAB</span></div>
+          <div class="mm"><span class="mm-l">P1 PIR Report</span><span class="mm-v">Within 5 business days of P1 resolution</span></div>
+          <div class="mm"><span class="mm-l">DR Test Report</span><span class="mm-v">Within 5 business days of each test</span></div>
+          <div class="mm"><span class="mm-l">CSI Register update</span><span class="mm-v">Monthly at Service Reviews</span></div>
+          <div class="mm"><span class="mm-l">Risk Register update</span><span class="mm-v">Monthly in CIO report</span></div>
+          <div class="mm"><span class="mm-l">Annual BCP Report</span><span class="mm-v">Within 10 business days of exercise</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><span class="ph-t">Escalation Thresholds</span></div>
+        <div class="pb">
+          <div class="mm"><span class="mm-l">P1 incident declared</span><span class="mm-v" style="color:var(--rose2);">IT Manager immediately</span></div>
+          <div class="mm"><span class="mm-l">P1 at T+15 min</span><span class="mm-v" style="color:var(--rose2);">CIO phone call</span></div>
+          <div class="mm"><span class="mm-l">P1 at T+2 hours unresolved</span><span class="mm-v" style="color:var(--rose2);">CIO + BU Head</span></div>
+          <div class="mm"><span class="mm-l">CSI item stalled 2 months</span><span class="mm-v" style="color:var(--amber2);">IT Manager escalation</span></div>
+          <div class="mm"><span class="mm-l">CSI item stalled 3 months</span><span class="mm-v" style="color:var(--rose2);">CIO notification</span></div>
+          <div class="mm"><span class="mm-l">Vendor SLA breach (P1 event)</span><span class="mm-v" style="color:var(--amber2);">IT Manager + account manager</span></div>
+          <div class="mm"><span class="mm-l">Risk score rises to ≥ 15</span><span class="mm-v" style="color:var(--rose2);">CIO immediate notification</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 7 — DEVELOPMENT & CULTURE
+════════════════════════════════════════════ -->
+<div class="tab" id="tab-development">
+  <div class="pg-hero">
+    <div class="pg-eye">Team Development & Culture · FY2025</div>
+    <h1 class="pg-title">Growing the <em>Team</em></h1>
+    <p class="pg-sub">Technical excellence is built on the foundation of a high-performing team culture. This section defines the coaching framework, skills development approach, and the cultural commitments that govern how the IT function operates and grows.</p>
+  </div>
+
+  <div class="g g3 sp">
+    <div class="sc" style="--ac:var(--indigo);"><div class="sc-l">Certifications Active (FY2025)</div><div class="sc-v" style="color:var(--indigo2);">7</div><div class="sc-meta">Across 7 team members</div><div class="sc-d d-g">▲ +3 vs FY2024</div></div>
+    <div class="sc" style="--ac:var(--teal);"><div class="sc-l">Cross-Training Coverage</div><div class="sc-v" style="color:var(--teal2);">60%</div><div class="sc-meta">T3 roles with backup resource</div><div class="sc-d d-a">Target: 80% FY2025</div></div>
+    <div class="sc" style="--ac:var(--emerald);"><div class="sc-l">Succession Plans</div><div class="sc-v" style="color:var(--em2);">3/10</div><div class="sc-meta">Formal plans in place</div><div class="sc-d d-a">Programme expanding FY2025</div></div>
+  </div>
+
+  <div class="g g2 sp2">
+    <div class="panel sp">
+      <div class="ph"><span class="ph-t">Coaching & Development Framework</span></div>
+      <div class="pb">
+        <div class="resp-row"><div class="resp-dot" style="background:var(--indigo);"></div><div class="resp-content"><div class="resp-title">Fortnightly 1-on-1 Meetings</div><div class="resp-detail">IT Manager with each direct report. Structured agenda: performance, development, wellbeing, and any blockers. Notes maintained for performance review continuity.</div></div></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--teal);"></div><div class="resp-content"><div class="resp-title">Quarterly Skills Development Reviews</div><div class="resp-detail">Review of training progress, certification targets, and 12-month development goals. Annual training budget allocated per team member. Certification achievement recognised in performance review.</div></div></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--emerald);"></div><div class="resp-content"><div class="resp-title">6-Month Mentorship Cycles</div><div class="resp-detail">Junior staff paired with senior team members. Monthly development check-ins logged in HR system. Structured skill transfer and knowledge documentation.</div></div></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--violet);"></div><div class="resp-content"><div class="resp-title">Performance Scorecard Dimensions</div><div class="resp-detail">Five dimensions: Technical Delivery · Service Quality · Professional Development · Collaboration · Initiative. Quarterly self-assessment with IT Manager review.</div></div></div>
+        <div class="resp-row"><div class="resp-dot" style="background:var(--amber);"></div><div class="resp-content"><div class="resp-title">Annual Performance Review</div><div class="resp-detail">Full year assessment against scorecard. Objectives set for next period. Salary review input. Career progression discussion.</div></div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel sp">
+        <div class="ph"><span class="ph-t">FY2025 Certification Programme</span></div>
+        <div class="pb">
+          <table class="dt">
+            <thead><tr><th>Role</th><th>Certification Target</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="td-p">Infrastructure Team Lead</td><td>Azure Solutions Architect Expert</td><td><span class="tag t-a">In Progress</span></td></tr>
+              <tr><td class="td-p">Systems Engineer</td><td>Azure Administrator Associate</td><td><span class="tag t-g">Completed Q1</span></td></tr>
+              <tr><td class="td-p">Security Administrator</td><td>SC-200 (Sentinel) + ISO 27001 Lead</td><td><span class="tag t-a">In Progress</span></td></tr>
+              <tr><td class="td-p">Network Engineer</td><td>Fortinet NSE 4 + CCNP Enterprise</td><td><span class="tag t-a">In Progress</span></td></tr>
+              <tr><td class="td-p">Desktop Support Lead</td><td>Microsoft 365 Endpoint Admin</td><td><span class="tag t-a">In Progress</span></td></tr>
+              <tr><td class="td-p">Service Desk Supervisor</td><td>ITIL v4 Foundation</td><td><span class="tag t-g">Completed Q2</span></td></tr>
+              <tr><td class="td-p">IT Operations Analyst</td><td>Azure Data Fundamentals</td><td><span class="tag t-i">Planned Q3</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><span class="ph-t">Team Cultural Commitments</span></div>
+        <div class="pb">
+          <div class="co ci">
+            <div class="co-h">Accountability Without Blame</div>
+            <div class="co-b">We own our mistakes, learn from them publicly, and improve systematically. Post-incident reviews are learning exercises, not performance management events. The most valuable team member is the one who surfaces a problem early, not the one who conceals one.</div>
+          </div>
+          <div class="co ct">
+            <div class="co-h">Transparency by Default</div>
+            <div class="co-b">Performance data is visible to the team. KPIs are not reported up — they're reviewed together. The CIO does not learn about SLA breaches from the monthly report; the team discusses them at the weekly ops review first.</div>
+          </div>
+          <div class="co cg">
+            <div class="co-h">Grow or Stagnate — There Is No Steady State</div>
+            <div class="co-b">Every team member is expected to be more capable at year end than at year start. Development is not optional — it is a professional obligation that the IT Manager actively funds and supports.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- ── FOOTER ──────────────────────────────────── -->
+<footer class="sfooter">
+  <span>AUREON CONSULTING GROUP · IT INFRASTRUCTURE & SUPPORT DIVISION · SENIOR IT INFRASTRUCTURE & SUPPORT MANAGER</span>
+  <span id="fdt"></span>
+  <span>INTERNAL · VERSION 1.0 · FY2025</span>
+</footer>
+
+</div><!-- /shell -->
+
+<script>
+const now = new Date();
+document.getElementById('fdt').textContent =
+  now.toLocaleDateString('en-ZA',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+
+document.querySelectorAll('.nb').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.tab;
+    document.querySelectorAll('.nb').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + t).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
